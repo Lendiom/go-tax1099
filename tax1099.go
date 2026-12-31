@@ -19,6 +19,7 @@ type Tax1099 interface {
 	Validate1098(ctx context.Context, payload Submit1098Request) (Submit1098Response, error)
 	Import1098(ctx context.Context, payload Submit1098Request) (Submit1098Response, error)
 	Submit1098s(ctx context.Context, payload Submit1098sRequest) (Submit1098sResponse, error)
+	Get1098Details(ctx context.Context, payload Get1098DetailsRequest) ([]Form1098Details, error)
 	DownloadFilledForm(ctx context.Context, payload DownloadFormRequest) ([]byte, error)
 }
 
@@ -153,14 +154,17 @@ func (t *tax1099Impl) post(ctx context.Context, op, url string, payload, returnV
 	}
 
 	if resp.StatusCode != http.StatusOK {
+		// Validation errors repeat the TIN they are about.
+		body := maskTins(string(data))
+
 		slog.ErrorContext(ctx, "tax1099 request returned non-200",
 			slog.String("component", component),
 			slog.String("op", op),
 			slog.String("url", url),
 			slog.Int("status_code", resp.StatusCode),
-			slog.String("body", string(data)),
+			slog.String("body", body),
 		)
-		return fmt.Errorf("status code %d return from %s with body: %s", resp.StatusCode, url, data)
+		return fmt.Errorf("status code %d return from %s with body: %s", resp.StatusCode, url, body)
 	}
 
 	if returnValue == nil {
