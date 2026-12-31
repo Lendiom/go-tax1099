@@ -62,13 +62,8 @@ func (t *tax1099Impl) Validate1098(ctx context.Context, payload Submit1098Reques
 		slog.String("op", op),
 	)
 
-	urlPart := "forms/1098/validate"
-	if t.isProduction() {
-		urlPart = "form/1098/validate"
-	}
-
 	var res Submit1098Response
-	if err := t.post(ctx, op, t.generateFullUrl(Url1098, urlPart), payload, &res); err != nil {
+	if err := t.post(ctx, op, t.generateFullUrl(Url1098, "forms/1098/validate"), payload, &res); err != nil {
 		return res, err
 	}
 
@@ -89,13 +84,8 @@ func (t *tax1099Impl) Import1098(ctx context.Context, payload Submit1098Request)
 		slog.String("op", op),
 	)
 
-	urlPart := "forms/importonly/1098"
-	if t.isProduction() {
-		urlPart = "form/importonly/1098"
-	}
-
 	var res Submit1098Response
-	if err := t.post(ctx, op, t.generateFullUrl(Url1098, urlPart), payload, &res); err != nil {
+	if err := t.post(ctx, op, t.generateFullUrl(Url1098, "forms/importonly/1098"), payload, &res); err != nil {
 		return res, err
 	}
 

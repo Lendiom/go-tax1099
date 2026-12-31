@@ -70,18 +70,13 @@ func (t *tax1099Impl) Get1098Details(ctx context.Context, payload Get1098Details
 		return nil, fmt.Errorf("status must be %q or %q", FormStatusNotSubmitted, FormStatusSubmitted)
 	}
 
-	urlPart := "forms/1098/getformdetails"
-	if t.isProduction() {
-		urlPart = "form/1098/getformdetails"
-	}
-
 	forms := []Form1098Details{}
 	seen := map[int]bool{}
 
 	for {
 		var res get1098DetailsResponse
 		page := get1098DetailsPage{Get1098DetailsRequest: payload, Skip: len(forms), Take: detailsPageSize}
-		if err := t.post(ctx, op, t.generateFullUrl(Url1098, urlPart), page, &res); err != nil {
+		if err := t.post(ctx, op, t.generateFullUrl(Url1098, "forms/1098/getformdetails"), page, &res); err != nil {
 			if strings.Contains(err.Error(), "invalid payer TIN") {
 				return nil, ErrPayerNotFound
 			}

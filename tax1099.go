@@ -67,7 +67,7 @@ func (t *tax1099Impl) generateFullUrl(urlType UrlType, endpoint string) string {
 		baseUrl = "https://apiforms.1099cloud.com/api/v1"
 
 		if t.isProduction() {
-			baseUrl = "https://form1098.tax1099.com/api/v1"
+			baseUrl = "https://forms.tax1099.com/api/v1"
 		}
 	case UrlPayment:
 		baseUrl = "https://apipayment.1099cloud.com/api/v1"

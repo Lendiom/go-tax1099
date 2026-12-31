@@ -47,7 +47,7 @@ func Test_tax1099Impl_Get1098Details(t *testing.T) {
 		wantErrIs error
 	}{
 		{name: "success: every form in one answer", payload: valid, answers: []answer{{200, page(2, 1, 2)}}, wantIDs: []int{1, 2}, wantSkips: []int{0}, wantURL: "https://apiforms.1099cloud.com/api/v1/forms/1098/getformdetails"},
-		{name: "success: production path", env: EnvironmentProduction, payload: valid, answers: []answer{{200, page(1, 1)}}, wantIDs: []int{1}, wantSkips: []int{0}, wantURL: "https://form1098.tax1099.com/api/v1/form/1098/getformdetails"},
+		{name: "success: production path", env: EnvironmentProduction, payload: valid, answers: []answer{{200, page(1, 1)}}, wantIDs: []int{1}, wantSkips: []int{0}, wantURL: "https://forms.tax1099.com/api/v1/forms/1098/getformdetails"},
 		{name: "success: reads every page", payload: valid, answers: []answer{{200, page(3, 1, 2)}, {200, page(3, 3)}}, wantIDs: []int{1, 2, 3}, wantSkips: []int{0, 2}},
 		{name: "success: no forms", payload: valid, answers: []answer{{200, `{"result":null,"totalCount":0,"message":"Forms not found","statusCode":200,"isError":false}`}}, wantIDs: []int{}, wantSkips: []int{0}},
 		{name: "error: a page that repeats the last one never completes", payload: valid, answers: []answer{{200, page(3, 1, 2)}, {200, page(3, 1, 2)}}, wantSkips: []int{0, 2}, wantErr: "2 of 3 forms"},
