@@ -106,13 +106,12 @@ func (t *tax1099Impl) post(ctx context.Context, op, url string, payload, returnV
 	}
 
 	// Payload bodies for tax forms include TINs, recipient names, addresses,
-	// and dollar amounts. Keep the verbatim body at debug-only so production
-	// INFO output stays free of PII; consumers that need the raw payload can
-	// turn the package's slog level up to debug for a single call.
+	// and dollar amounts. Keep the body at debug-only so production INFO output
+	// stays free of PII, and mask the TINs even there.
 	slog.DebugContext(ctx, "Payload",
 		slog.String("component", component),
 		slog.String("op", op),
-		slog.String("body", string(body)),
+		slog.String("body", maskTins(string(body))),
 	)
 
 	req, err := http.NewRequestWithContext(ctx, "POST", url, bytes.NewReader(body))
